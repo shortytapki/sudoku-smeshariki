@@ -1,0 +1,21 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+
+  color: white;
+  background: #111827;
+}
+
+body {
+  margin: 0;
+}
+
+button {
+  border: none;
+  background: #1f2937;
+  color: white;
+  border-radius: 8px;
+}
+
+button:hover {
+  opacity: 0.9;
+}
