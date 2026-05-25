@@ -1,36 +1,31 @@
 <script setup lang="ts">
-import {} from "../engine/generator";
+import { computed } from "vue";
 import { useSudokuStore } from "../stores/sudoku.store";
 import SudokuCell from "./SudokuCell.vue";
 
 const store = useSudokuStore();
+
+const flatBoard = computed(() => store.board.flat());
 
 store.generateGame("easy");
 </script>
 
 <template>
   <div class="board">
-    <div v-for="row in store.board" class="row">
-      <SudokuCell
-        v-for="cell in row"
-        :key="`${cell.row}-${cell.col}`"
-        :cell="cell"
-      >
-        {{ cell.value }}
-      </SudokuCell>
-    </div>
+    <SudokuCell
+      v-for="cell in flatBoard"
+      :key="`${cell.row}-${cell.col}`"
+      :cell="cell"
+    />
   </div>
 </template>
 
 <style scoped>
 .board {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.row {
-  display: flex;
-  gap: 2px;
+  display: grid;
+  grid-template-columns: repeat(9, auto);
+  gap: var(--gap);
+  width: 100%;
+  margin: 0 auto;
 }
 </style>

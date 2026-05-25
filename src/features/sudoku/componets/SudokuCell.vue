@@ -53,21 +53,32 @@ const onClick = () => {
 
 <style lang="css" scoped>
 .cell {
-  width: 48px;
-  height: 48px;
-  font-size: 20px;
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--border-radius);
+  background-color: var(--bg-cell);
+  cursor: pointer;
+}
+
+.cell:nth-child(3),
+.cell:nth-child(6) {
+  margin-right: var(--gap);
+}
+
+.cell:nth-child(19),
+.cell:nth-child(46) {
+  margin-bottom: var(--gap);
 }
 
 .img {
-  width: 36px;
-  height: 36px;
+  width: 80%;
+  height: 80%;
   object-fit: cover;
   object-position: center;
   border-radius: 50%;
-}
-
-.cell:hover {
-  cursor: pointer;
 }
 
 .selected {
@@ -76,6 +87,6 @@ const onClick = () => {
 }
 
 .fixed {
-  background-color: #3e3e3e;
+  background-color: var(--filled-bg);
 }
 </style>
